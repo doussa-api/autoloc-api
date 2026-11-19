@@ -116,6 +116,34 @@ public class DtoAndValidationTest {
     }
 
     @Test
+    public void testReservationWithContratRequestDTOValidation() {
+        ReservationWithContratRequestDTO validDto = ReservationWithContratRequestDTO.builder()
+                .dateDebut(LocalDate.now())
+                .dateFin(LocalDate.now().plusDays(4))
+                .clientId(1L)
+                .vehiculeId(2L)
+                .montantTotal(new BigDecimal("200.00"))
+                .build();
+        Set<ConstraintViolation<ReservationWithContratRequestDTO>> violations = validator.validate(validDto);
+        assertTrue(violations.isEmpty());
+
+        ReservationWithContratRequestDTO invalidDto = ReservationWithContratRequestDTO.builder()
+                .dateDebut(null)
+                .dateFin(null)
+                .clientId(null)
+                .vehiculeId(null)
+                .montantTotal(new BigDecimal("-10.00"))
+                .build();
+        Set<ConstraintViolation<ReservationWithContratRequestDTO>> invalidViolations = validator.validate(invalidDto);
+        assertFalse(invalidViolations.isEmpty());
+        assertTrue(invalidViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("dateDebut")));
+        assertTrue(invalidViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("dateFin")));
+        assertTrue(invalidViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("clientId")));
+        assertTrue(invalidViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("vehiculeId")));
+        assertTrue(invalidViolations.stream().anyMatch(v -> v.getPropertyPath().toString().equals("montantTotal")));
+    }
+
+    @Test
     public void testVehiculeMapper() {
         VehiculeMapper mapper = new VehiculeMapper();
 
@@ -276,6 +304,9 @@ public class DtoAndValidationTest {
 
             test.testContratAndPaiementValidation();
             System.out.println("[PASS] 4. Validation ContratDTO & PaiementDTO : OK (@PositiveOrZero, @Positive)");
+
+            test.testReservationWithContratRequestDTOValidation();
+            System.out.println("[PASS] 4b. Validation ReservationWithContratRequestDTO : OK (@NotNull, @PositiveOrZero)");
 
             test.testVehiculeMapper();
             System.out.println("[PASS] 5. VehiculeMapper (Vehicule <-> VehiculeDTO avec Agence) : OK");
