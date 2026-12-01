@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8082/api/vehicules
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "immatriculation": "",
+      "marque": "",
+      "tarifJournalier": -20.0
+    }
+order: 8000

@@ -1,0 +1,245 @@
+{
+	"info": {
+		"_postman_id": "autoloc-api-collection",
+		"name": "AutoLoc API - Tests & Affectations",
+		"description": "Collection de tests pour l'API AutoLoc (DTOs, Validation & Services d'Affectation)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "0. Créer un Client (Prérequis)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nom\": \"oues\",\n  \"prenom\": \"ferdaous\",\n  \"email\": \"ferdaous.oues@esprit.tn\",\n  \"telephone\": \"+216 22 333 444\",\n  \"numPermis\": \"PERMIS-998877\",\n  \"dateInscription\": \"2026-01-10\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/api/clients",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"clients"
+					]
+				}
+			}
+		},
+		{
+			"name": "0. Créer un Équipement (Prérequis)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"libelle\": \"GPS et Caméra de recul\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/api/equipements",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"equipements"
+					]
+				}
+			}
+		},
+		{
+			"name": "1. Créer Réservation et Contrat Associé (Service 5)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"dateDebut\": \"2026-12-01\",\n  \"dateFin\": \"2026-12-05\",\n  \"clientId\": 1,\n  \"vehiculeId\": 1\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/api/affectations/reservation-avec-contrat",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"affectations",
+						"reservation-avec-contrat"
+					]
+				}
+			}
+		},
+		{
+			"name": "2. Affecter Réservation à Client (Service 1)",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/api/affectations/reservation/1/client?nom=oues&prenom=ferdaous",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"affectations",
+						"reservation",
+						"1",
+						"client"
+					],
+					"query": [
+						{
+							"key": "nom",
+							"value": "oues"
+						},
+						{
+							"key": "prenom",
+							"value": "ferdaous"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "3. Affecter Véhicule à Équipement (Service 2)",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/api/affectations/vehicule/1/equipement/1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"affectations",
+						"vehicule",
+						"1",
+						"equipement",
+						"1"
+					]
+				}
+			}
+		},
+		{
+			"name": "4. Affecter Maintenance à Véhicule (Service 3)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/api/affectations/maintenance/vehicule?immatriculation=TUN-1234&description=Vidange et changement filtres",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"affectations",
+						"maintenance",
+						"vehicule"
+					],
+					"query": [
+						{
+							"key": "immatriculation",
+							"value": "TUN-1234"
+						},
+						{
+							"key": "description",
+							"value": "Vidange et changement filtres"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "5. Affecter Contrat à Réservation (Service 4)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/api/affectations/contrat/reservation?dateSignature=2026-11-19&dateDebut=2026-12-01&dateFin=2026-12-05",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"affectations",
+						"contrat",
+						"reservation"
+					],
+					"query": [
+						{
+							"key": "dateSignature",
+							"value": "2026-11-19"
+						},
+						{
+							"key": "dateDebut",
+							"value": "2026-12-01"
+						},
+						{
+							"key": "dateFin",
+							"value": "2026-12-05"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "6. Test Échec Validation (Code 400 Bad Request)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"immatriculation\": \"\",\n  \"marque\": \"\",\n  \"tarifJournalier\": -20.0\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/api/vehicules",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"api",
+						"vehicules"
+					]
+				}
+			}
+		}
+	]
+}
+

@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8082/api/affectations/reservation-avec-contrat
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "dateDebut": "2026-12-01",
+      "dateFin": "2026-12-05",
+      "clientId": 1,
+      "vehiculeId": 1
+    }
+order: 3000

@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8082/api/clients
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nom": "oues",
+      "prenom": "ferdaous",
+      "email": "ferdaous.oues@esprit.tn",
+      "telephone": "+216 22 333 444",
+      "numPermis": "PERMIS-998877",
+      "dateInscription": "2026-01-10"
+    }
+order: 1000

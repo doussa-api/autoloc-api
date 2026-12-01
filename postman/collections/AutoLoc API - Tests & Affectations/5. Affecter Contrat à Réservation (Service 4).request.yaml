@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:8082/api/affectations/contrat/reservation?dateSignature=2026-11-19&dateDebut=2026-12-01&dateFin=2026-12-05
+method: POST
+queryParams:
+  dateSignature: 2026-11-19
+  dateDebut: 2026-12-01
+  dateFin: 2026-12-05
+order: 7000

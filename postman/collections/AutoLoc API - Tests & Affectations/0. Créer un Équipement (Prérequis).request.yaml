@@ -1,0 +1,12 @@
+$kind: http-request
+url: http://localhost:8082/api/equipements
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "libelle": "GPS et Caméra de recul"
+    }
+order: 2000

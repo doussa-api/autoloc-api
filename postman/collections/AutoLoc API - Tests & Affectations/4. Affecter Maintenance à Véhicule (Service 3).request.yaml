@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8082/api/affectations/maintenance/vehicule?immatriculation=TUN-1234&description=Vidange et changement filtres
+method: POST
+queryParams:
+  immatriculation: TUN-1234
+  description: Vidange et changement filtres
+order: 6000

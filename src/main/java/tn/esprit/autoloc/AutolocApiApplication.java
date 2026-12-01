@@ -9,10 +9,12 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.math.BigDecimal;
 
 @SpringBootApplication
+@EnableScheduling
 @Slf4j
 public class AutolocApiApplication {
 
@@ -25,7 +27,7 @@ public class AutolocApiApplication {
         return args -> {
             if (vehiculeRepository.count() == 0) {
 
-                // ✅ Constructeur avec 11 arguments :
+                // Constructeur avec 11 arguments :
                 // idVehicule, immatriculation, marque, modele, categorie,
                 // tarifJournalier, statut, agence, maintenances, reservations, equipements
 

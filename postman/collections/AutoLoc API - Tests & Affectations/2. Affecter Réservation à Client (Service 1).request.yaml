@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8082/api/affectations/reservation/1/client?nom=oues&prenom=ferdaous
+method: PUT
+queryParams:
+  nom: oues
+  prenom: ferdaous
+order: 4000

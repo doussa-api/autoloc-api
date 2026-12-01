@@ -1,0 +1,2 @@
+$kind: collection
+description: Collection de tests pour l'API AutoLoc (DTOs, Validation & Services d'Affectation)
