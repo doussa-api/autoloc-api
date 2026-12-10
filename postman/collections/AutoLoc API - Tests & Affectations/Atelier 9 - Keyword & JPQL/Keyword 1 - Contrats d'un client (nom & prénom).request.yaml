@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:8082/api/contrats/client?nom=oues&prenom=ferdaous
+method: GET
+queryParams:
+  nom: oues
+  prenom: ferdaous
+order: 3000

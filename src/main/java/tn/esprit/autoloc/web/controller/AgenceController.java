@@ -5,8 +5,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.dto.AgenceDTO;
+import tn.esprit.autoloc.dto.ChiffreAffairesAgenceDTO;
 import tn.esprit.autoloc.service.IAgenceService;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -46,5 +48,17 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    // GET /api/agences/contrat-montant-superieur?montant=... (Keyword)
+    @GetMapping("/contrat-montant-superieur")
+    public List<AgenceDTO> findAgencesByContratMontantGreaterThan(@RequestParam BigDecimal montant) {
+        return agenceService.findAgencesByContratMontantGreaterThan(montant);
+    }
+
+    // GET /api/agences/chiffre-affaires (JPQL)
+    @GetMapping("/chiffre-affaires")
+    public List<ChiffreAffairesAgenceDTO> getChiffreAffairesParAgence() {
+        return agenceService.getChiffreAffairesParAgence();
     }
 }

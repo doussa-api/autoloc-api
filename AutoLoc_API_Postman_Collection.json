@@ -226,7 +226,7 @@
 					"mode": "raw",
 					"raw": "{\n  \"immatriculation\": \"\",\n  \"marque\": \"\",\n  \"tarifJournalier\": -20.0\n}"
 				},
-				"url": {
+					"url": {
 					"raw": "http://localhost:8082/api/vehicules",
 					"protocol": "http",
 					"host": [
@@ -239,6 +239,177 @@
 					]
 				}
 			}
+		},
+		{
+			"name": "Atelier 9 - Keyword & JPQL",
+			"item": [
+				{
+					"name": "0. Créer une Agence (Prérequis Atelier 9)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"nom\": \"AutoLoc Tunis Centre\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"Avenue Habib Bourguiba\",\n  \"telephone\": \"+216 71 123 456\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/agences",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "agences"]
+						}
+					}
+				},
+				{
+					"name": "0. Lier Véhicule 1 à Agence 1 (Prérequis Atelier 9)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"immatriculation\": \"TUN-1234\",\n  \"marque\": \"Peugeot\",\n  \"modele\": \"208\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 60.00,\n  \"statut\": \"DISPONIBLE\",\n  \"agenceId\": 1\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8082/api/vehicules/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "vehicules", "1"]
+						}
+					}
+				},
+				{
+					"name": "Keyword 1 - Contrats d'un client (nom & prénom)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/contrats/client?nom=oues&prenom=ferdaous",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "contrats", "client"],
+							"query": [
+								{"key": "nom", "value": "oues"},
+								{"key": "prenom", "value": "ferdaous"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Keyword 2 - Réservations client & véhicule entre 2 dates (desc)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/reservations/recherche?clientId=1&vehiculeId=1&dateDebut=2026-12-01&dateFin=2026-12-31",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "reservations", "recherche"],
+							"query": [
+								{"key": "clientId", "value": "1"},
+								{"key": "vehiculeId", "value": "1"},
+								{"key": "dateDebut", "value": "2026-12-01"},
+								{"key": "dateFin", "value": "2026-12-31"}
+							]
+						}
+					}
+				},
+				{
+					"name": "Keyword 3 - Agences avec contrat > montant",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/agences/contrat-montant-superieur?montant=100",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "agences", "contrat-montant-superieur"],
+							"query": [
+								{"key": "montant", "value": "100"}
+							]
+						}
+					}
+				},
+				{
+					"name": "JPQL 1 - Véhicules disponibles (ville, catégorie, période)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/vehicules/disponibles?ville=Tunis&categorie=CITADINE&dateDebut=2026-12-10&dateFin=2026-12-15",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "vehicules", "disponibles"],
+							"query": [
+								{"key": "ville", "value": "Tunis"},
+								{"key": "categorie", "value": "CITADINE"},
+								{"key": "dateDebut", "value": "2026-12-10"},
+								{"key": "dateFin", "value": "2026-12-15"}
+							]
+						}
+					}
+				},
+				{
+					"name": "JPQL 2 - Chiffre d'affaires par agence",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/agences/chiffre-affaires",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "agences", "chiffre-affaires"]
+						}
+					}
+				},
+				{
+					"name": "JPQL 3 - Contrats arrivant à échéance sous N heures",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/contrats/echeance?heures=48",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "contrats", "echeance"],
+							"query": [
+								{"key": "heures", "value": "48"}
+							]
+						}
+					}
+				},
+				{
+					"name": "JPQL 4 - Top 5 clients par nombre de réservations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8082/api/clients/top5",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8082",
+							"path": ["api", "clients", "top5"]
+						}
+					}
+				}
+			]
 		}
 	]
 }

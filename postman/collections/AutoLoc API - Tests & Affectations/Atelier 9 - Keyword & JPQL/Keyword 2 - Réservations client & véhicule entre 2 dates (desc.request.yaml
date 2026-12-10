@@ -1,0 +1,10 @@
+$kind: http-request
+name: Keyword 2 - Réservations client & véhicule entre 2 dates (desc)
+url: http://localhost:8082/api/reservations/recherche?clientId=1&vehiculeId=1&dateDebut=2026-12-01&dateFin=2026-12-31
+method: GET
+queryParams:
+  clientId: "1"
+  vehiculeId: "1"
+  dateDebut: 2026-12-01
+  dateFin: 2026-12-31
+order: 4000

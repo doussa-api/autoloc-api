@@ -13,6 +13,8 @@ import tn.esprit.autoloc.repository.IReservationRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 
@@ -105,5 +107,29 @@ public class ContratServiceImpl implements IContratService {
         reservationRepository.save(reservation);
 
         return contratMapper.toDto(saved);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> findByClientNomAndPrenom(String nom, String prenom) {
+        if (nom == null || nom.isBlank() || prenom == null || prenom.isBlank()) {
+            throw new IllegalArgumentException("Le nom et le prénom du client sont obligatoires");
+        }
+        return contratMapper.toDtoList(
+                contratRepository.findByReservation_Client_NomIgnoreCaseAndReservation_Client_PrenomIgnoreCase(
+                        nom.trim(), prenom.trim()));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ContratDTO> findContratsArrivantAEcheanceSousNHeures(int heures) {
+        if (heures <= 0) {
+            throw new IllegalArgumentException("Le nombre d'heures doit être strictement positif");
+        }
+        LocalDateTime maintenant = LocalDateTime.now(ZoneId.of("Africa/Tunis"));
+        LocalDate aujourdHui = maintenant.toLocalDate();
+        LocalDate dateLimite = maintenant.plusHours(heures).toLocalDate();
+        return contratMapper.toDtoList(
+                contratRepository.findContratsArrivantAEcheance(aujourdHui, dateLimite));
     }
 }

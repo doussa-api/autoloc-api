@@ -47,4 +47,10 @@ public class ClientController {
     public void deleteById(@PathVariable Long id) {
         clientService.deleteById(id);
     }
+
+    // GET /api/clients/top5 (JPQL)
+    @GetMapping("/top5")
+    public List<ClientDTO> findTop5Clients() {
+        return clientService.findTop5Clients();
+    }
 }

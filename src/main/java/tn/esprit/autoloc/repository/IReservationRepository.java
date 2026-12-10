@@ -23,4 +23,11 @@ public interface IReservationRepository extends JpaRepository<Reservation, Long>
 
     // Le véhicule a-t-il une autre location en cours ?
     boolean existsByVehicule_IdVehiculeAndStatut(Long idVehicule, StatutReservation statut);
+
+    // Keyword : Réservations d'un client pour un véhicule avec dateFin entre deux dates, triées par dateFin décroissant
+    List<Reservation> findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+            Long idClient,
+            Long idVehicule,
+            LocalDate dateDebut,
+            LocalDate dateFin);
 }

@@ -1,4 +1,4 @@
 $kind: http-request
 url: http://localhost:8082/api/affectations/vehicule/1/equipement/1
 method: PUT
-order: 5000
+order: 6000

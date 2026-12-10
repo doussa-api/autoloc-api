@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:8082/api/contrats/echeance?heures=48
+method: GET
+queryParams:
+  heures: "48"
+order: 8000

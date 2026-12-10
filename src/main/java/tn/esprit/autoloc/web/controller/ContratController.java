@@ -58,4 +58,19 @@ public class ContratController {
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateFin) {
         return ResponseEntity.ok(contratService.affecterContratAReservation(dateSignature, dateDebut, dateFin));
     }
+
+    // GET /api/contrats/client?nom=...&prenom=... (Keyword)
+    @GetMapping("/client")
+    public ResponseEntity<List<ContratDTO>> findByClientNomAndPrenom(
+            @RequestParam String nom,
+            @RequestParam String prenom) {
+        return ResponseEntity.ok(contratService.findByClientNomAndPrenom(nom, prenom));
+    }
+
+    // GET /api/contrats/echeance?heures=48 (JPQL)
+    @GetMapping("/echeance")
+    public ResponseEntity<List<ContratDTO>> findContratsArrivantAEcheanceSousNHeures(
+            @RequestParam(defaultValue = "48") int heures) {
+        return ResponseEntity.ok(contratService.findContratsArrivantAEcheanceSousNHeures(heures));
+    }
 }

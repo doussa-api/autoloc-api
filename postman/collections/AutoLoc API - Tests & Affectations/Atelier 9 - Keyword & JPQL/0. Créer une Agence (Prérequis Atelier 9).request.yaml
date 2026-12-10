@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:8082/api/agences
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nom": "AutoLoc Tunis Centre",
+      "ville": "Tunis",
+      "adresse": "Avenue Habib Bourguiba",
+      "telephone": "+216 71 123 456"
+    }
+order: 1000

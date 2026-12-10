@@ -1,0 +1,7 @@
+$kind: http-request
+name: Keyword 3 - Agences avec contrat > montant
+url: http://localhost:8082/api/agences/contrat-montant-superieur?montant=100
+method: GET
+queryParams:
+  montant: "100"
+order: 5000

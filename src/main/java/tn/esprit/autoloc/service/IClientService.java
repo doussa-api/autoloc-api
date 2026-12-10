@@ -10,4 +10,6 @@ public interface IClientService {
     List<ClientDTO> findAll();
     ClientDTO update(Long id, ClientDTO clientDTO);
     void deleteById(Long id);
+
+    List<ClientDTO> findTop5Clients();
 }

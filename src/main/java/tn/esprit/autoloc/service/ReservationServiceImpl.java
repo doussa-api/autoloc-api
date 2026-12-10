@@ -166,4 +166,19 @@ public class ReservationServiceImpl implements IReservationService {
 
         return reservationMapper.toResponseDto(savedReservation);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ReservationDTO> findByClientAndVehiculeAndDateFinBetween(
+            Long idClient, Long idVehicule, LocalDate dateDebut, LocalDate dateFin) {
+        if (dateDebut == null || dateFin == null) {
+            throw new IllegalArgumentException("Les dates de début et de fin sont obligatoires");
+        }
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas être antérieure à la date de début");
+        }
+        return reservationMapper.toDtoList(
+                reservationRepository.findByClient_IdClientAndVehicule_IdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        idClient, idVehicule, dateDebut, dateFin));
+    }
 }

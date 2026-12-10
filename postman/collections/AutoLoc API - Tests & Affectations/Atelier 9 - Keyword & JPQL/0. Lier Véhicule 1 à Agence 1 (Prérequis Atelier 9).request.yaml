@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://localhost:8082/api/vehicules/1
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "immatriculation": "TUN-1234",
+      "marque": "Peugeot",
+      "modele": "208",
+      "categorie": "CITADINE",
+      "tarifJournalier": 60.00,
+      "statut": "DISPONIBLE",
+      "agenceId": 1
+    }
+order: 2000
